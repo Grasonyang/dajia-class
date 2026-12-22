@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>後台管理</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <p><a href="index.html">回前台</a> <button id="logout">登出</button></p>
+  <h1>意見表單</h1>
+  <p>
+    主排序 <select id="sort"></select> <select id="dir"><option value="ASC">小到大</option><option value="DESC">大到小</option></select>
+    次排序 <select id="sort2"></select> <select id="dir2"><option value="ASC">小到大</option><option value="DESC">大到小</option></select>
+  </p>
+  <table><thead><tr><th>ID</th><th>姓名</th><th>電子郵件</th><th>留言</th><th>狀態</th><th>時間</th></tr></thead><tbody id="submissions"></tbody></table>
+
+  <h1>相簿</h1>
+  <p>預設展示方式
+    <select id="mode"><option value="manual">手動</option><option value="auto">自動</option><option value="3d">3D</option></select>
+  </p>
+  <table><thead><tr><th>照片</th><th>中文標題</th><th>英文標題</th><th></th></tr></thead><tbody id="photos"></tbody></table>
+  <button id="add">新增照片</button>
+  <p id="message" class="error" role="status"></p>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

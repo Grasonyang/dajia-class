@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>對照：不用 JavaScript 的輪播</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .radio { position: absolute; opacity: 0; }
+    /* 選到第幾個 radio，就移到第幾張 */
+    #p1:checked ~ .carousel .track { transform: translateX(0); }
+    #p2:checked ~ .carousel .track { transform: translateX(-100%); }
+    #p3:checked ~ .carousel .track { transform: translateX(-200%); }
+    .dots { display: flex; gap: 12px; margin-top: 12px; }
+    .dots label { padding: 8px 16px; border: 2px solid #1f5fd6; border-radius: 8px; cursor: pointer; }
+    #p1:checked ~ .dots [for=p1], #p2:checked ~ .dots [for=p2], #p3:checked ~ .dots [for=p3] { background: #1f5fd6; color: #fff; }
+    .radio:focus-visible ~ .dots { outline: 3px solid #f2b705; }
+  </style>
+</head>
+<body>
+  <h1>對照：不用 JavaScript 的輪播</h1>
+  <input type="radio" name="p" id="p1" class="radio" checked>
+  <input type="radio" name="p" id="p2" class="radio">
+  <input type="radio" name="p" id="p3" class="radio">
+  <div class="carousel">
+    <div class="track">
+      <figure class="slide"><img src="images/cultural-1.jpg" alt="寺廟禮儀巡禮"><figcaption>寺廟禮儀巡禮</figcaption></figure>
+      <figure class="slide"><img src="images/cultural-2.jpg" alt="原住民工藝"><figcaption>原住民工藝</figcaption></figure>
+      <figure class="slide"><img src="images/cultural-3.jpg" alt="阿里山茶道"><figcaption>阿里山茶道</figcaption></figure>
+    </div>
+  </div>
+  <div class="dots">
+    <label for="p1">1</label><label for="p2">2</label><label for="p3">3</label>
+  </div>
+</body>
+</html>

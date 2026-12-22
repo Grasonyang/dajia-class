@@ -1,0 +1,6 @@
+# 把 api/photos/3 這種漂亮網址，全部交給 index.php 處理
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(.*)$ index.php?path=$1 [QSA,L]
+</IfModule>

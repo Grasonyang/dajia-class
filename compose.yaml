@@ -1,0 +1,36 @@
+# 一間餐廳，五個容器：兩個外場、一個廚房、一個冰箱，加一個看冰箱的工具
+services:
+  front-a:                     # 前端 A：Ubuntu + nginx，HTML 和 jQuery
+    build: ./docker/front-a
+    ports: ["8080:80"]         # http://localhost:8080
+    volumes: ["./taiwan:/site:ro"]
+    depends_on: [back]
+
+  front-b:                     # 前端 B：Node.js，React
+    build: ./docker/front-b
+    ports: ["3000:3000"]       # http://localhost:3000
+    volumes: ["./taiwan/react:/site:ro"]
+    depends_on: [back]
+
+  back:                        # 後端：Apache + PHP 8.2，只提供 API
+    build: ./docker/back
+    environment:
+      DB_HOST: db              # 資料庫在名叫 db 的容器
+    volumes: ["./taiwan:/var/www/html"]
+    depends_on: [db]
+
+  db:                          # 資料庫：和 XAMPP 8.2.12 附的版本相同
+    image: mariadb:10.4.32
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "1"   # 只在自己電腦練習才可以
+    volumes:                   # 第一次啟動時自動匯入
+      - ./taiwan/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+  phpmyadmin:                  # 用滑鼠操作資料庫，也和 XAMPP 8.2.12 同版本
+    image: phpmyadmin:5.2.1
+    ports: ["8081:80"]         # http://localhost:8081
+    environment:
+      PMA_HOST: db
+      PMA_USER: root           # 自動登入，跟 XAMPP 一樣
+      UPLOAD_LIMIT: 40M
+    depends_on: [db]

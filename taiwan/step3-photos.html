@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>第 3 步：同一個輪播，照片來自資料庫</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>第 3 步：同一個輪播，照片來自資料庫</h1>
+  <div id="album" class="carousel"></div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/carousel.js"></script>
+  <script>
+    // carousel.js 一行都沒改，只是照片改跟後端要
+    $.getJSON('api/photos', photos => {
+      new Carousel('#album', photos);
+    });
+  </script>
+</body>
+</html>

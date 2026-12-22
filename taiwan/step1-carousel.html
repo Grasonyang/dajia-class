@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>第 1 步：輪播，只在前端</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>第 1 步：輪播，只在前端</h1>
+  <div class="modes">
+    <button data-mode="manual" class="on">手動</button>
+    <button data-mode="auto">自動</button>
+    <button data-mode="3d">3D</button>
+  </div>
+  <div id="album" class="carousel"></div>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/carousel.js"></script>
+  <script>
+    // 照片直接寫死在前端，不需要後端
+    const photos = [
+      { image: 'cultural-1.jpg', title_zh: '寺廟禮儀巡禮' },
+      { image: 'cultural-2.jpg', title_zh: '原住民工藝' },
+      { image: 'cultural-3.jpg', title_zh: '阿里山茶道' },
+      { image: 'culinary-1.jpg', title_zh: '夜市品嚐' },
+    ];
+
+    let album = new Carousel('#album', photos);
+
+    // 換展示方式：丟掉舊的，用另一個類別再做一個
+    $('.modes button').on('click', function () {
+      const mode = $(this).data('mode');
+      album.destroy();
+      $('#album').toggleClass('is-3d', mode === '3d');
+      album = new MODES[mode]('#album', photos);
+      $('.modes button').removeClass('on');
+      $(this).addClass('on');
+    });
+  </script>
+</body>
+</html>

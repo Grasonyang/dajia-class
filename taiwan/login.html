@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>後台登入</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>後台登入</h1>
+  <form id="login" class="feedback">
+    <label>帳號 <input name="user"></label>
+    <label>密碼 <input name="password" type="password"></label>
+    <span class="error"></span>
+    <button class="send">登入</button>
+  </form>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script>
+    // 題目規定帳號 admin、密碼 1234。拖球驗證不在這份範例裡。
+    $('#login').on('submit', function (e) {
+      e.preventDefault();
+      $.post('api/login', $(this).serialize())
+        .done(() => location.href = 'admin.html')
+        .fail(() => $('.error').text('帳號或密碼錯誤'));
+    });
+  </script>
+</body>
+</html>

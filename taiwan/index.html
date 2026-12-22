@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>全部合在一起</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <p><a href="login.html">後台登入</a></p>
+  <h1>文化美食</h1>
+  <div id="album" class="carousel"></div>
+  <h1>聯絡我們</h1>
+  <form id="feedback" class="feedback" novalidate>
+    <label>姓名 <input name="name" placeholder="您的全名"></label>
+    <span class="error" data-error="name"></span>
+    <label>電子郵件 <input name="email" placeholder="you@example.com"></label>
+    <span class="error" data-error="email"></span>
+    <label>訊息 <textarea name="message" rows="4"></textarea></label>
+    <span class="error" data-error="message"></span>
+    <button class="send">送出</button>
+    <p class="result" role="status"></p>
+  </form>
+
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/form.js"></script>
+  <script>
+    new FeedbackForm('#feedback', 'api/submissions');
+
+    // 展示方式由後台決定，再用對應的類別
+    $.getJSON('api/mode', mode => {
+      $.getJSON('api/photos', photos => {
+        $('#album').toggleClass('is-3d', mode === '3d');
+        new MODES[mode]('#album', photos);
+      });
+    });
+  </script>
+</body>
+</html>
