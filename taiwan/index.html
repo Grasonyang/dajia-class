@@ -10,12 +10,12 @@
   <h1>文化美食</h1>
   <div id="album" class="carousel"></div>
   <h1>聯絡我們</h1>
-  <form id="feedback" class="feedback" novalidate>
-    <label>姓名 <input name="name" placeholder="您的全名"></label>
+  <form id="feedback" class="feedback">
+    <label>姓名 <input name="name" placeholder="您的全名" required></label>
     <span class="error" data-error="name"></span>
-    <label>電子郵件 <input name="email" placeholder="you@example.com"></label>
+    <label>電子郵件 <input name="email" type="email" placeholder="you@example.com" required></label>
     <span class="error" data-error="email"></span>
-    <label>訊息 <textarea name="message" rows="4"></textarea></label>
+    <label>訊息 <textarea name="message" rows="4" required></textarea></label>
     <span class="error" data-error="message"></span>
     <button class="send">送出</button>
     <p class="result" role="status"></p>

@@ -7,12 +7,12 @@
 </head>
 <body>
   <h1>第 2 步：意見表單，要跟後端溝通</h1>
-  <form id="feedback" class="feedback" novalidate>
-    <label>姓名 <input name="name" placeholder="您的全名"></label>
+  <form id="feedback" class="feedback">
+    <label>姓名 <input name="name" placeholder="您的全名" required></label>
     <span class="error" data-error="name"></span>
-    <label>電子郵件 <input name="email" placeholder="you@example.com"></label>
+    <label>電子郵件 <input name="email" type="email" placeholder="you@example.com" required></label>
     <span class="error" data-error="email"></span>
-    <label>訊息 <textarea name="message" rows="4"></textarea></label>
+    <label>訊息 <textarea name="message" rows="4" required></textarea></label>
     <span class="error" data-error="message"></span>
     <button class="send">送出</button>
     <p class="result" role="status"></p>

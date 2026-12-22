@@ -1,4 +1,10 @@
 // 意見表單：畫面在前端，資料要送去後端
+const MESSAGES = {
+  name: '請輸入您的姓名',
+  email: '請輸入有效的電子郵件',
+  message: '請簡述您的計畫',
+};
+
 class FeedbackForm {
   constructor(el, url) {
     this.$form = $(el);
@@ -6,18 +12,17 @@ class FeedbackForm {
     this.$form.on('input', () => this.validate());
     this.$form.on('submit', e => {
       e.preventDefault();
-      if (this.validate()) this.send();
+      this.send();
     });
   }
 
+  // 規則寫在 HTML（required、type="email"），這裡只問 input 合不合格
   validate() {
-    const { name, email, message } = this.$form[0].elements;
     const errors = {};
-    if (!name.value.trim()) errors.name = '請輸入您的姓名';
-    if (!/^\S+@\S+\.\S+$/.test(email.value)) errors.email = '請輸入有效的電子郵件';
-    if (!message.value.trim()) errors.message = '請簡述您的計畫';
+    for (const f in MESSAGES) {
+      if (!this.$form[0].elements[f].validity.valid) errors[f] = MESSAGES[f];
+    }
     this.showErrors(errors);
-    return Object.keys(errors).length === 0;
   }
 
   send() {
